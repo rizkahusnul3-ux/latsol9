@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan SAS Informatika Kelas IX</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:linear-gradient(120deg,#172554,#2563eb);color:white;padding:28px 18px 34px}
+.wrap{max-width:900px;margin:auto;padding:0 16px}header h1{margin:0 0 5px;font-size:clamp(23px,4vw,34px)}header p{margin:0;color:#dbeafe}
+main{margin:-17px auto 40px}.panel,.question{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #1725540a}
+label{font-weight:650;display:block;margin-bottom:6px}input[type=text]{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{background:var(--pale);color:#1d4ed8;padding:5px 10px;border-radius:999px;font-size:13px;font-weight:650}
+.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;color:var(--muted);font-size:14px}
+progress{width:100%;height:9px;accent-color:var(--blue);margin:4px 0 12px}
+.qhead{display:flex;gap:10px;align-items:flex-start}.num{background:#dbeafe;color:#1d4ed8;border-radius:9px;padding:4px 9px;font-weight:750;white-space:nowrap}
+.topic{font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.question h3{font-size:17px;line-height:1.5;margin:8px 0 14px}
+.option{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin:8px 0;cursor:pointer;transition:.15s}
+.option:hover{border-color:#93c5fd;background:#f8fbff}.option:has(input:checked){border-color:var(--blue);background:#eff6ff}
+.option input{margin-top:5px;accent-color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:#1e293b}.primary:hover{background:#1d4ed8}
+button:disabled{opacity:.45;cursor:not-allowed}
+#result{display:none}.score{font-size:38px;font-weight:800;color:var(--blue)}
+.review{border-top:1px solid var(--line);padding:14px 0}.correct{color:var(--green);font-weight:700}.wrong{color:var(--red);font-weight:700}
+.small{font-size:13px;color:var(--muted)}.diagram{background:#f8fafc;border:1px dashed #94a3b8;border-radius:10px;padding:12px;margin:10px 0;font-family:ui-monospace,monospace;white-space:pre-wrap;text-align:center}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 0 28px}
+@media(max-width:600px){.panel,.question{padding:15px;border-radius:13px}.actions button{flex:1}}
+</style></head>
+<body>
+<header><div class="wrap"><h1>Latihan SAS Informatika</h1><p>Kelas IX • Semester Ganjil • Tahun Ajaran 2026/2027</p>
+<div class="meta"><span class="pill">30 Soal Pilihan Ganda</span><span class="pill">Skor Otomatis</span><span class="pill">Pembahasan</span></div></div></header>
+<main class="wrap">
+<section class="panel" id="intro"><label for="student">Nama siswa</label><input id="student" type="text" placeholder="Tuliskan nama lengkapmu">
+<p class="small">Petunjuk: Pilih satu jawaban yang paling tepat pada setiap soal. Kerjakan dengan teliti. Hasil dan pembahasan akan muncul setelah tombol selesai ditekan.</p>
+<div class="actions"><button class="primary" id="start">Mulai Mengerjakan</button></div></section>
+<div id="quiz" style="display:none"><div class="panel"><div class="topline"><span id="progressText">Soal 1 dari 30</span><span id="answered">Terjawab 0/30</span></div><progress id="bar" value="0" max="30"></progress><div class="small">Kamu dapat mengubah jawaban sebelum mengumpulkan.</div></div>
+<div id="questions"></div>
+<div class="actions"><button class="primary" id="submit">Selesai &amp; Lihat Nilai</button></div></div>
+<section class="panel" id="result"><h2>Hasil latihan</h2><p id="greeting"></p><div class="score" id="score"></div><p id="summary"></p><div class="actions"><button class="primary" id="retry">Ulangi Latihan</button><button class="secondary" onclick="window.print()">Cetak Hasil</button></div><h3>Pembahasan setiap soal</h3><div id="reviews"></div></section>
+</main><footer>Latihan mandiri Informatika • Bukan lembar jawaban resmi SAS</footer>
+<script>
+const questions = [
+{t:"Informatika SMP",q:"Seorang siswa diminta mencari cara agar antrean peminjaman buku di perpustakaan lebih tertib. Tindakan yang paling mencerminkan cara berpikir komputasional adalah ....",o:["Membeli komputer baru tanpa mengamati masalah","Mengamati alur antrean, menemukan penyebab, lalu menyusun langkah perbaikan","Meminta semua siswa datang pada waktu yang sama","Menghapus daftar peminjaman"],a:1,e:"Berpikir komputasional membantu menyelesaikan masalah secara sistematis melalui pengamatan, pemecahan, dan penyusunan langkah."},
+{t:"Informatika SMP",q:"Contoh Informatika sebagai kegiatan menciptakan karya digital, bukan sekadar menggunakan teknologi, adalah ....",o:["Menonton video pembelajaran","Mengirim pesan melalui aplikasi","Membuat aplikasi sederhana untuk mencatat kas kelas","Membaca berita di internet"],a:2,e:"Membuat aplikasi berarti merancang dan menghasilkan solusi digital, bukan hanya memakai produk yang sudah ada."},
+{t:"Informatika SMP",q:"Dalam kerja kelompok membuat poster digital, sikap yang paling sesuai dengan Profil Pelajar Pancasila adalah ....",o:["Mengambil seluruh keputusan sendiri","Menyalin karya kelompok lain","Berbagi tugas, menghargai pendapat, dan mencantumkan sumber gambar","Menolak saran anggota kelompok"],a:2,e:"Kolaborasi, kreativitas, bernalar kritis, dan menghargai karya orang lain mendukung Profil Pelajar Pancasila."},
+{t:"Berpikir Komputasional",q:"Perhatikan struktur organisasi klub berikut.",d:"Klub Sains\\n├── Ketua\\n│   ├── Sekretaris\\n│   └── Bendahara\\n└── Anggota",o:["Klub Sains","Ketua","Sekretaris","Anggota"],a:1,e:"Ketua merupakan anak langsung dari Klub Sains dan menjadi orang tua bagi Sekretaris serta Bendahara."},
+{t:"Berpikir Komputasional",q:"Dalam struktur pohon keluarga data, simpul yang berada tepat di bawah simpul lain disebut ....",o:["Akar (root)","Anak (child)","Daun (leaf)","Jalur (path)"],a:1,e:"Pada struktur pohon, simpul yang terhubung langsung di bawah simpul orang tua disebut anak (child)."},
+{t:"Berpikir Komputasional",q:"Graf digunakan untuk menggambarkan hubungan antardata. Pada peta jalan, angka 4 pada garis yang menghubungkan dua tempat paling tepat menyatakan ....",o:["Nama tempat","Jumlah penduduk","Bobot atau jarak antar tempat","Urutan alfabet"],a:2,e:"Bobot pada sisi graf dapat menyatakan jarak, waktu, biaya, atau ukuran hubungan."},
+{t:"Berpikir Komputasional",q:"Perhatikan rute berikut. Rute P–Q–S memiliki jarak 5 km + 4 km. Rute P–R–S memiliki jarak 3 km + 8 km. Rute P–S langsung 12 km. Rute terpendek adalah ....",d:"P–Q = 5 km     Q–S = 4 km\\nP–R = 3 km     R–S = 8 km\\nP–S = 12 km",o:["P–Q–S","P–R–S","P–S","Semua sama"],a:0,e:"P–Q–S = 9 km, P–R–S = 11 km, dan P–S = 12 km. Jadi jarak terpendek adalah 9 km."},
+{t:"Berpikir Komputasional",q:"Tipe data Boolean hanya memiliki dua kemungkinan nilai, yaitu ....",o:["0 sampai 9","Benar (True) atau Salah (False)","Huruf dan angka","Bilangan positif dan negatif"],a:1,e:"Boolean merepresentasikan dua keadaan logis: True dan False."},
+{t:"Berpikir Komputasional",q:"Jika A bernilai True dan B bernilai False, hasil dari A AND B adalah ....",o:["True","False","1","Tidak dapat ditentukan"],a:1,e:"AND bernilai True hanya jika kedua kondisi bernilai True. Karena B False, hasilnya False."},
+{t:"Berpikir Komputasional",q:"Jika A = False dan B = True, hasil ekspresi A OR B adalah ....",o:["True","False","Null","Kesalahan"],a:0,e:"OR bernilai True jika minimal satu kondisi True. B bernilai True, sehingga hasilnya True."},
+{t:"Berpikir Komputasional",q:"Nilai NOT dari kondisi True adalah ....",o:["True","False","0 dan 1 sekaligus","Tidak berubah"],a:1,e:"Operator NOT membalik nilai Boolean: NOT True menghasilkan False."},
+{t:"Berpikir Komputasional",q:"Sebuah pola lampu bergantian hitam-putih dimulai dari hitam: hitam, putih, hitam, putih, .... Warna urutan ke-6 adalah ....",o:["Hitam","Putih","Abu-abu","Merah"],a:1,e:"Pola bergantian menempatkan hitam pada posisi ganjil dan putih pada posisi genap. Posisi ke-6 adalah putih."},
+{t:"Berpikir Komputasional",q:"Algoritma berikut dijalankan: x = 2, lalu ulangi 3 kali: x = x + 2. Nilai akhir x adalah ....",o:["4","6","8","10"],a:2,e:"Nilai awal 2 ditambah 2 sebanyak tiga kali: 2 → 4 → 6 → 8."},
+{t:"TIK",q:"Untuk membuat surat undangan resmi dengan paragraf dan pengaturan halaman, aplikasi yang paling tepat adalah ....",o:["Pengolah kata","Lembar kerja","Aplikasi presentasi","Pemutar musik"],a:0,e:"Aplikasi pengolah kata digunakan untuk membuat dan memformat dokumen teks."},
+{t:"TIK",q:"Bendahara kelas ingin menghitung total uang kas dari banyak transaksi dan mengolah angka dalam tabel. Aplikasi yang paling sesuai adalah ....",o:["Pengolah kata","Lembar kerja (spreadsheet)","Editor video","Browser saja"],a:1,e:"Spreadsheet dirancang untuk mengelola data tabel, melakukan perhitungan, dan membuat grafik."},
+{t:"TIK",q:"Untuk menyampaikan hasil proyek dalam bentuk slide berisi poin penting dan gambar, gunakan ....",o:["Aplikasi presentasi","Aplikasi pengolah angka saja","Aplikasi kompresi file","Aplikasi kalkulator"],a:0,e:"Aplikasi presentasi membantu menyusun informasi menjadi slide untuk dipaparkan."},
+{t:"TIK",q:"Pada spreadsheet, sel B2 berisi 12 dan B3 berisi 8. Rumus yang tepat untuk menjumlahkannya adalah ....",o:["=B2+B3","B2 plus B3","=ADD(B2:B3) tanpa tanda sama dengan","=B2-B3"],a:0,e:"Rumus spreadsheet diawali tanda sama dengan. Operator + menjumlahkan nilai kedua sel."},
+{t:"TIK",q:"Data penjualan bulanan sudah dibuat menjadi grafik pada spreadsheet. Agar grafik dapat ditampilkan dalam bahan paparan, tindakan yang tepat adalah ....",o:["Memotret layar dengan kamera","Menyalin grafik lalu menempelkannya pada slide presentasi","Menghapus data sumber","Mengubah semua angka menjadi teks"],a:1,e:"Grafik dapat disalin dari spreadsheet dan ditempelkan ke slide agar hasil analisis mudah dipresentasikan."},
+{t:"TIK",q:"Keuntungan utama mengerjakan dokumen bersama melalui aplikasi perkantoran berbasis cloud adalah ....",o:["Dokumen hanya bisa dibuka satu orang","Kolaborator dapat mengakses dan menyunting sesuai izin melalui internet","Tidak membutuhkan pengaturan akses","Semua perubahan pasti tidak tercatat"],a:1,e:"Aplikasi cloud mendukung kolaborasi dan akses bersama, dengan pengaturan izin yang sesuai."},
+{t:"TIK",q:"Pada blog, kategori berfungsi untuk ....",o:["Mengelompokkan tulisan berdasarkan topik","Menghapus seluruh komentar","Mengubah blog menjadi video","Menyembunyikan tanggal publikasi"],a:0,e:"Kategori membantu mengelompokkan artikel sehingga pembaca lebih mudah menemukan konten bertopik sama."},
+{t:"TIK",q:"Urutan kerja yang masuk akal ketika membuat vlog adalah ....",o:["Terbitkan, rekam, rencanakan, sunting","Rencanakan isi, rekam, sunting, lalu terbitkan","Sunting, hapus rekaman, lalu rencanakan","Rekam dan langsung sebarkan tanpa diperiksa"],a:1,e:"Vlog umumnya direncanakan, direkam, disunting, lalu diterbitkan setelah diperiksa."},
+{t:"TIK",q:"Sebelum mengunggah vlog kegiatan sekolah, tindakan yang paling tepat untuk menjaga privasi adalah ....",o:["Menampilkan alamat rumah teman","Meminta izin orang yang terlihat dan menghindari data pribadi","Mencantumkan nomor telepon semua anggota","Mengunggah lokasi real-time rumah teman"],a:1,e:"Izin dan perlindungan data pribadi penting sebelum memublikasikan konten yang melibatkan orang lain."},
+{t:"Sistem Komputer",q:"Perangkat lunak yang mengatur kerja perangkat keras, mengelola berkas, dan menjadi penghubung pengguna dengan komputer disebut ....",o:["Sistem operasi","Aplikasi pengolah kata","Aplikasi menggambar","Permainan komputer"],a:0,e:"Sistem operasi adalah perangkat lunak sistem yang mengelola sumber daya komputer."},
+{t:"Sistem Komputer",q:"Pasangan perangkat dan fungsi yang tepat pada alur sistem komputer adalah ....",o:["Keyboard – output","CPU – pemrosesan","Monitor – penyimpanan permanen","SSD – input"],a:1,e:"CPU memproses instruksi dan data. Keyboard merupakan input, monitor output, dan SSD penyimpanan."},
+{t:"Sistem Komputer",q:"Seorang siswa sering mengedit video berukuran besar. Pertimbangan spesifikasi yang paling membantu kelancaran pekerjaan tersebut adalah ....",o:["RAM memadai, prosesor sesuai kebutuhan, dan penyimpanan cukup","Warna casing komputer","Jumlah stiker pada laptop","Ukuran wallpaper desktop"],a:0,e:"Pengeditan video memerlukan kemampuan pemrosesan, RAM, dan ruang penyimpanan yang memadai."},
+{t:"Sistem Komputer",q:"Pada gerbang logika NOT, jika input bernilai 0 maka output-nya adalah ....",o:["0","1","0 dan 1","Tidak ada output"],a:1,e:"Gerbang NOT membalik input. Jika input 0, output menjadi 1."},
+{t:"KKA (Scratch/Blockly)",q:"Dalam Scratch, objek atau karakter yang dapat diberi blok perintah untuk melakukan tindakan disebut ....",o:["Sprite","Stage","Backdrop","Menu"],a:0,e:"Sprite adalah objek/karakter yang menjalankan instruksi. Stage merupakan panggung tempat sprite tampil."},
+{t:"KKA (Scratch/Blockly)",q:"Pernyataan yang tepat tentang Scratch dan Blockly adalah ....",o:["Keduanya menggunakan blok visual untuk menyusun program","Scratch hanya untuk mengetik kode teks","Blockly tidak memiliki konsep perulangan","Keduanya hanya digunakan untuk mengedit gambar"],a:0,e:"Scratch dan Blockly sama-sama mendukung pemrograman berbasis blok visual. Pada Scratch, sprite tampil di Stage dan Stage dapat menggunakan backdrop sebagai latar."},
+{t:"KKA (Scratch/Blockly)",q:"Blok event seperti 'when green flag clicked' berfungsi untuk ....",o:["Memulai rangkaian program saat bendera hijau diklik","Menghentikan komputer","Menghapus variabel","Mengubah ukuran layar"],a:0,e:"Blok event memicu program ketika peristiwa tertentu terjadi, misalnya bendera hijau diklik."},
+{t:"KKA (Scratch/Blockly)",q:"Sebuah permainan memberi pemain 1 poin setiap kali menyentuh bintang. Variabel yang paling tepat dibuat adalah ....",o:["Skor","Backdrop","Nama panggung","Warna sprite"],a:0,e:"Variabel Skor menyimpan nilai yang dapat berubah selama permainan."},
+{t:"KKA (Scratch/Blockly)",q:"Perintah yang tepat agar karakter mengulang gerakan maju sebanyak 5 kali adalah ....",o:["Repeat 5","If touching","Forever tanpa kondisi berhenti","Stop all"],a:0,e:"Repeat 5 menjalankan isi blok sebanyak lima kali."},
+{t:"KKA (Scratch/Blockly)",q:"Dalam program, karakter hanya mengucapkan 'Berhasil!' jika skor lebih dari atau sama dengan 10. Struktur yang tepat adalah ....",o:["Perulangan tanpa syarat","Percabangan IF skor ≥ 10 THEN","Menghapus variabel skor","Mengganti backdrop saja"],a:1,e:"Percabangan IF menjalankan instruksi hanya ketika kondisi skor ≥ 10 terpenuhi."},
+{t:"KKA (Scratch/Blockly)",q:"Seorang siswa memindahkan rangkaian blok yang sering dipakai ke dalam sebuah procedure agar program lebih rapi. Saat hasilnya keliru, ia menelusuri dan memperbaiki bagian yang salah. Dua kegiatan tersebut berturut-turut disebut ....",o:["Modularisasi dan debugging","Enkripsi dan kompresi","Percabangan dan input","Dekorasi dan publikasi"],a:0,e:"Modularisasi membagi program menjadi modul/procedure yang dapat digunakan kembali. Menelusuri dan memperbaiki kesalahan program disebut debugging. Parameter dapat digunakan untuk mengirim nilai ke modul."},
+{t:"KKA (Scratch/Blockly)",q:"Sebuah fungsi/procedure dibuat untuk menjalankan tugas yang sama berulang kali. Manfaat modularisasi tersebut adalah ....",o:["Program lebih terstruktur dan bagian tugas dapat digunakan kembali","Program pasti tidak memiliki bug","Komputer tidak memerlukan memori","Semua variabel menjadi hilang"],a:0,e:"Modularisasi memecah program menjadi bagian yang lebih terorganisasi dan dapat digunakan kembali. Parameter dapat dipakai untuk mengirim nilai ke modul."},
+{t:"KKA (Scratch/Blockly)",q:"Bilangan biner 1010₂ bernilai 10 dalam desimal. Sementara itu, data 1011 menggunakan even parity (jumlah bit 1 harus genap). Pasangan hasil yang tepat adalah ....",o:["Konversi 1010₂ = 10 dan parity bit 1011 = 1","Konversi 1010₂ = 8 dan parity bit 1011 = 0","Konversi 1010₂ = 12 dan parity bit 1011 = 1","Konversi 1010₂ = 10 dan parity bit 1011 = 0"],a:0,e:"1010₂ = 8 + 2 = 10. Data 1011 memiliki tiga bit 1 (ganjil), sehingga even parity memerlukan bit 1 agar jumlah bit 1 menjadi empat (genap). Parity bit membantu mendeteksi kesalahan pengiriman data."},
+{t:"KKA (Scratch/Blockly)",q:"Data 4 bit berisi 1011 menggunakan even parity (jumlah bit 1 harus genap). Bit parity yang perlu ditambahkan adalah ....",o:["0","1","2","Tidak perlu bit"],a:1,e:"Data 1011 memiliki tiga bit 1 (ganjil). Agar jumlahnya genap, tambahkan parity bit 1 sehingga jumlah bit 1 menjadi empat."}
+];
+// Keep exactly 30 questions as requested; use a balanced selection from the complete topic coverage.
+const selected = [questions[0],questions[1],questions[2],questions[3],questions[4],questions[5],questions[6],questions[7],questions[8],questions[12],questions[13],questions[14],questions[15],questions[16],questions[17],questions[18],questions[19],questions[20],questions[22],questions[23],questions[24],questions[25],questions[26],questions[27],questions[28],questions[29],questions[30],questions[31],questions[32],questions[34]];
+// Ensure distribution is 3 Informatika, 7 BK, 8 TIK, 4 Sistem Komputer, 8 KKA.
+let answers={};
+const letters=["A","B","C","D"];
+function render(){
+ const root=document.getElementById("questions");root.innerHTML="";
+ selected.forEach((q,i)=>{
+  const el=document.createElement("section");el.className="question";
+  let opts=q.o.map((v,j)=>`<label class="option"><input type="radio" name="q${i}" value="${j}"><span><b>${letters[j]}.</b> ${v}</span></label>`).join("");
+  el.innerHTML=`<div class="qhead"><span class="num">${i+1}</span><div class="topic">${q.t}</div></div><h3>${q.q}</h3>${q.d?`<div class="diagram">${q.d}</div>`:""}${opts}`;
+  root.appendChild(el);
+ });
+ updateProgress();
+}
+function updateProgress(){
+ let n=selected.filter((q,i)=>document.querySelector(`input[name=q${i}]:checked`)).length;
+ document.getElementById("answered").textContent=`Terjawab ${n}/30`;
+ document.getElementById("progressText").textContent=`${n===30?"Semua soal terjawab": "Soal "+(Math.min(n+1,30))+" dari 30"}`;
+ document.getElementById("bar").value=n;
+}
+document.getElementById("start").onclick=()=>{
+ if(!document.getElementById("student").value.trim()){alert("Tuliskan nama terlebih dahulu.");return;}
+ document.getElementById("intro").style.display="none";document.getElementById("quiz").style.display="block";window.scrollTo(0,0);
+};
+document.getElementById("questions").addEventListener("change",updateProgress);
+document.getElementById("submit").onclick=()=>{
+ const missing=selected.filter((q,i)=>!document.querySelector(`input[name=q${i}]:checked`)).length;
+ if(missing && !confirm(`Masih ada ${missing} soal belum dijawab. Tetap kumpulkan?`))return;
+ let score=0;const reviews=document.getElementById("reviews");reviews.innerHTML="";
+ selected.forEach((q,i)=>{
+  const chosen=document.querySelector(`input[name=q${i}]:checked`);const val=chosen?Number(chosen.value):-1;const ok=val===q.a;if(ok)score++;
+  const r=document.createElement("div");r.className="review";
+  r.innerHTML=`<b>${i+1}. ${q.t}</b><p class="${ok?"correct":"wrong"}">${ok?"Benar":"Belum tepat"} — Jawaban benar: ${letters[q.a]}. ${q.o[q.a]}</p><p>${q.e}</p>`;
+  reviews.appendChild(r);
+ });
+ const nilai=Math.round(score/30*100);
+ document.getElementById("quiz").style.display="none";document.getElementById("result").style.display="block";
+ document.getElementById("greeting").textContent=`Nama: ${document.getElementById("student").value.trim()}`;
+ document.getElementById("score").textContent=`${nilai}/100`;
+ document.getElementById("summary").textContent=`Jawaban benar ${score} dari 30 soal. ${nilai>=85?"Hebat! Pertahankan pemahamanmu.":nilai>=75?"Bagus! Pelajari kembali soal yang belum tepat.":"Terus berlatih. Baca pembahasan dan coba lagi."}`;
+ window.scrollTo(0,0);
+};
+document.getElementById("retry").onclick=()=>{document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.getElementById("result").style.display="none";document.getElementById("intro").style.display="block";document.getElementById("student").value="";document.getElementById("quiz").style.display="none";window.scrollTo(0,0);};
+render();
+</script></body></html>
